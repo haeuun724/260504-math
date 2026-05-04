@@ -5,9 +5,13 @@ import plotly.graph_objects as go
 import plotly.express as px
 import pandas as pd
 import numpy as np
+from matplotlib import font_manager as fm
+import os
 
 # 한글 폰트 설정
-plt.rcParams['font.family'] = 'DejaVu Sans'
+font_path = os.path.join(os.path.dirname(__file__), 'fonts/NanumGothic-Bold.ttf')
+font_prop = fm.FontProperties(fname=font_path)
+plt.rcParams['font.family'] = font_prop.get_name()
 plt.rcParams['axes.unicode_minus'] = False
 
 # 페이지 설정
@@ -43,9 +47,9 @@ with tab1:
     fig, ax = plt.subplots(figsize=(10, 6))
     data = np.random.normal(100, 15, 1000)
     sns.histplot(data, kde=True, bins=30, ax=ax, color='skyblue', edgecolor='black')
-    ax.set_xlabel('값', fontsize=12)
-    ax.set_ylabel('빈도', fontsize=12)
-    ax.set_title('정규분포 데이터 분석', fontsize=14, fontweight='bold')
+    ax.set_xlabel('값', fontsize=12, fontproperties=font_prop)
+    ax.set_ylabel('빈도', fontsize=12, fontproperties=font_prop)
+    ax.set_title('정규분포 데이터 분석', fontsize=14, fontweight='bold', fontproperties=font_prop)
     plt.tight_layout()
     st.pyplot(fig)
 
@@ -65,7 +69,10 @@ with tab2:
     correlation = data.corr()
     sns.heatmap(correlation, annot=True, fmt='.2f', cmap='coolwarm', 
                 cbar_kws={'label': '상관계수'}, ax=ax, square=True)
-    ax.set_title('변수 간 상관관계 분석', fontsize=14, fontweight='bold')
+    ax.set_title('변수 간 상관관계 분석', fontsize=14, fontweight='bold', fontproperties=font_prop)
+    ax.set_xticklabels(ax.get_xticklabels(), fontproperties=font_prop)
+    ax.set_yticklabels(ax.get_yticklabels(), fontproperties=font_prop)
+    ax.collections[0].colorbar.ax.yaxis.label.set_fontproperties(font_prop)
     plt.tight_layout()
     st.pyplot(fig)
 
@@ -90,7 +97,7 @@ with tab3:
         title='월별 매출 추이',
         xaxis_title='월',
         yaxis_title='매출(단위: 만원)',
-        font=dict(size=12),
+        font=dict(size=12, family='NanumGothic-Bold'),
         hovermode='x unified',
         height=500
     )
